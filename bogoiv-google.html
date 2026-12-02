@@ -592,6 +592,7 @@
     const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const SLOT_DAYS = [2, 6]; // Tuesday=2, Saturday=6
+    const BLOCKED_DATES = ['12/26/2026']; // dates to skip (M/D/YYYY)
     const TIMES = ['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM','1:00 PM','1:30 PM'];
 
     let selectedDateVal = '';
@@ -604,7 +605,8 @@
         const d = new Date(today);
         d.setDate(d.getDate() + 1); // start from tomorrow
         while (results.length < count) {
-            if (SLOT_DAYS.includes(d.getDay())) {
+            const key = `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`;
+            if (SLOT_DAYS.includes(d.getDay()) && !BLOCKED_DATES.includes(key)) {
                 results.push(new Date(d));
             }
             d.setDate(d.getDate() + 1);
