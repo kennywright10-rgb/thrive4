@@ -493,13 +493,27 @@
                         </select>
                     </div>
 
+                    <!-- Second person fields (shown when BOGO deal selected) -->
+                    <div id="secondPersonSection" style="display:none; background:#f0f4ff; border:1.5px solid #c0d0f0; border-radius:10px; padding:1rem; margin-bottom:1rem;">
+                        <p class="step-label" style="margin-bottom:0.75rem;">Your Guest's Info</p>
+                        <div class="form-row">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="guest_name">Guest Full Name <span class="required">*</span></label>
+                                <input type="text" id="guest_name" name="guest_name" placeholder="Friend's name">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="guest_phone">Guest Phone <span class="required">*</span></label>
+                                <input type="tel" id="guest_phone" name="guest_phone" placeholder="(470) 555-0000">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label for="notes">Add-ons or questions? <span style="font-weight:400;color:#999;">(optional)</span></label>
                         <textarea id="notes" name="notes" rows="2" placeholder="e.g. NAD+ add-on, glutathione, any questions…"></textarea>
                     </div>
 
                     <button type="submit" class="btn-book" id="submitBtn">Book My BOGO IV Spot →</button>
-                    <p class="form-privacy">We respond within 2 hours. Your info is confidential.</p>
 
                     <div class="form-status" id="formStatus"></div>
                 </form>
@@ -697,6 +711,8 @@
             phone: document.getElementById('phone').value.trim(),
             email: document.getElementById('email').value.trim(),
             deal: document.getElementById('deal').value,
+            guest_name: document.getElementById('guest_name').value.trim(),
+            guest_phone: document.getElementById('guest_phone').value.trim(),
             notes: document.getElementById('notes').value.trim(),
             selected_date: selectedDateVal,
             selected_time: selectedTimeVal,
@@ -736,11 +752,7 @@
             const emailOk = emailRes.ok;
             if (emailOk) {
                 gtag('event', 'booking_submit', { event_category: 'conversion', event_label: 'BOGO IV Google Ads' });
-                // Show success + hide form
-                document.getElementById('bogoForm').style.display = 'none';
-                status.className = 'form-status success';
-                status.innerHTML = '✅ <strong>You\'re booked!</strong> We\'ll confirm your ' + selectedDateVal + ' at ' + selectedTimeVal + ' appointment within 2 hours. See you soon! 💧';
-                status.style.display = 'block';
+                window.location.href = '/bogoiv-thankyou.html';
             } else {
                 throw new Error('Email send failed');
             }
@@ -750,6 +762,24 @@
             status.className = 'form-status error';
             status.textContent = 'Something went wrong. Please call us at (470) 359-6195 and we\'ll get you booked right away.';
             status.style.display = 'block';
+        }
+    });
+
+    // ── BOGO SECOND PERSON TOGGLE ──
+    document.getElementById('deal').addEventListener('change', function() {
+        const section = document.getElementById('secondPersonSection');
+        const guestName = document.getElementById('guest_name');
+        const guestPhone = document.getElementById('guest_phone');
+        if (this.value === '2 for $189 — Bring a friend (Meyers Cocktail or TNT Blend)') {
+            section.style.display = 'block';
+            guestName.required = true;
+            guestPhone.required = true;
+        } else {
+            section.style.display = 'none';
+            guestName.required = false;
+            guestPhone.required = false;
+            guestName.value = '';
+            guestPhone.value = '';
         }
     });
 
